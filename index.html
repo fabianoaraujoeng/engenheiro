@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>FAS Engenharia – Fachadas, Laudos e Responsabilidade Técnica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="FAS Engenharia – serviços de engenharia civil com foco em fachadas prediais, laudos técnicos, ART, responsabilidade técnica, impermeabilização, manutenção predial e acompanhamento de obras." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #0b1320;
+      color: #fff;
+      padding: 0.6rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+
+    .logo span {
+      color: #00c9a7;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      border-color: #00c9a7;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top left, #00c9a7 0, #0b1320 45%, #020617 100%);
+      color: #fff;
+      padding: 4rem 1.5rem 4.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.1vw, 2.6rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #00c9a7;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      max-width: 34rem;
+      color: #e0e7ff;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #cbd5f5;
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #00c9a7;
+      color: #020617;
+      box-shadow: 0 12px 25px rgba(0, 201, 167, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 30px rgba(0, 201, 167, 0.32);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.9);
+      color: #e5e7eb;
+    }
+
+    .btn-outline:hover {
+      background: rgba(15, 23, 42, 0.75);
+    }
+
+    .hero-contact {
+      font-size: 0.85rem;
+      color: #cbd5f5;
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stat {
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.8rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: #f9fafb;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-stat span {
+      color: #cbd5f5;
+      font-size: 0.78rem;
+    }
+
+    .hero-taglist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    .hero-footer {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      padding-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2.section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+      color: #111827;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 1.4rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 0.9rem;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      color: #111827;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: #4b5563;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.6rem;
+    }
+
+    .chip {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.72rem;
+      color: #4b5563;
+      background: #f9fafb;
+    }
+
+    .highlight {
+      border-left: 3px solid #00c9a7;
+      padding-left: 0.8rem;
+      font-size: 0.9rem;
+      color: #374151;
+      margin-bottom: 1.2rem;
+    }
+
+    .list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    .list li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .list li::before {
+      content: "•";
+      color: #00c9a7;
+      font-weight: 700;
+    }
+
+    .contact-section {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      background: #0b1320;
+      color: #e5e7eb;
+      border-radius: 1rem;
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .contact-card p {
+      margin-bottom: 0.7rem;
+      font-size: 0.86rem;
+      color: #d1d5db;
+    }
+
+    .contact-data {
+      list-style: none;
+      margin-bottom: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-data li {
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-data span {
+      font-weight: 600;
+      color: #9ca3af;
+    }
+
+    form {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.86rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #374151;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 0.55rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: #ffffff;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #00c9a7;
+      box-shadow: 0 0 0 1px rgba(0, 201, 167, 0.3);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .mini-note {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: 0.2rem;
+    }
+
+    footer {
+      background: #020617;
+      color: #9ca3af;
+      padding: 1.6rem 1.5rem;
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .footer-links a {
+      color: #e5e7eb;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.55);
+      cursor: pointer;
+      z-index: 999;
+    }
+
+    .whatsapp-float span {
+      font-size: 26px;
+      color: #f9fafb;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .contact-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none;
+      }
+
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        margin-top: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        FAS <span>ENGENHARIA</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#clientes">Para quem atuamos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Engenharia para fachadas, laudos e responsabilidade técnica
+        </div>
+        <h1>
+          <span>FAS Engenharia</span><br />
+          Serviços de Engenharia Civil para condomínios e empresas
+        </h1>
+        <p>
+          Atuação focada em fachadas prediais, laudos técnicos, ART avulsa,
+          responsabilidade técnica, impermeabilização, manutenção predial e
+          acompanhamento de obras, garantindo segurança e conformidade com o CREA.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary"
+             href="https://wa.me/5521970430500?text=Ol%C3%A1%20FAS%20Engenharia,%20gostaria%20de%20um%20or%C3%A7amento%20de%20engenharia."
+             target="_blank" rel="noopener">
+            💬 Solicitar orçamento
+          </a>
+          <a class="btn-outline" href="#servicos">
+            📋 Ver serviços de engenharia
+          </a>
+        </div>
+
+        <div class="hero-contact">
+          📞 WhatsApp: (21) 97043-0500<br />
+          📍 Rio de Janeiro e Região Metropolitana
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2>Responsável técnico</h2>
+        <div class="hero-grid">
+          <div class="hero-stat">
+            <strong>Eng. Civil</strong>
+            <span>Fabiano Araújo Silva<br />CREA: 2021100263</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Áreas de atuação</strong>
+            <span>Fachadas, laudos, ART, RT, impermeabilização e manutenção predial</span>
+          </div>
+        </div>
+
+        <div class="hero-taglist">
+          <span class="hero-tag">Fachada Predial</span>
+          <span class="hero-tag">Laudo Técnico</span>
+          <span class="hero-tag">Teste de percussão</span>
+          <span class="hero-tag">ART avulsa</span>
+          <span class="hero-tag">Responsabilidade Técnica</span>
+          <span class="hero-tag">Manutenção Predial</span>
+        </div>
+
+        <div class="hero-footer">
+          <span>📞 (21) 97043-0500</span>
+          <span>🏢 FAS Engenharia</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <!-- Sobre -->
+    <section id="sobre">
+      <h2 class="section-title">Sobre a FAS Engenharia</h2>
+      <p class="section-subtitle">
+        Engenharia prática, focada em segurança, durabilidade e atendimento direto com o engenheiro.
+      </p>
+
+      <div class="highlight">
+        A <strong>FAS Engenharia</strong> oferece serviços de engenharia civil com foco em
+        <strong>fachadas prediais</strong>, <strong>laudos técnicos</strong>,
+        <strong>responsabilidade técnica</strong>, <strong>impermeabilização</strong> e
+        <strong>manutenção predial</strong>, atendendo condomínios, empresas de reforma,
+        construção e manutenção.
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Fachadas prediais</h3>
+          <p>
+            Inspeção, teste de percussão, diagnóstico de riscos, recuperação e pintura
+            de fachadas com relatórios claros para síndicos e assembleias.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Laudos e responsabilidade técnica</h3>
+          <p>
+            Laudos de fachada, parecer técnico, ART avulsa e responsabilidade técnica
+            contínua para empresas que precisam de engenheiro junto ao CREA.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Acompanhamento de obras</h3>
+          <p>
+            Fiscalização de serviços, conferência de materiais, check-list técnico e
+            proteção do investimento do cliente em reformas e manutenções.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos">
+      <h2 class="section-title">Serviços de Engenharia</h2>
+      <p class="section-subtitle">
+        Principais serviços oferecidos pela FAS Engenharia.
+      </p>
+
+      <div class="grid-2">
+        <!-- Serviço 1 -->
+        <div class="card">
+          <h3>Laudo de fachada com teste de percussão</h3>
+          <p>
+            Inspeção técnica completa das fachadas, com teste de percussão para
+            identificação de revestimentos soltos, trincas, infiltrações e riscos
+            ao usuário. Entrega de laudo técnico com fotos e recomendações.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Inspeção visual</span>
+            <span class="chip">Teste de percussão</span>
+            <span class="chip">Registro fotográfico</span>
+            <span class="chip">Recomendações técnicas</span>
+          </div>
+        </div>
+
+        <!-- Serviço 2 -->
+        <div class="card">
+          <h3>ART avulsa para obras e serviços</h3>
+          <p>
+            Emissão de ART para obras de reforma, manutenção, pequenas construções,
+            serviços de fachada, impermeabilização e outras atividades que exigem
+            responsabilidade técnica de engenheiro civil.
+          </p>
+          <div class="chip-row">
+            <span class="chip">ART de reforma</span>
+            <span class="chip">ART de manutenção</span>
+            <span class="chip">ART para empreiteiros</span>
+          </div>
+        </div>
+
+        <!-- Serviço 3 -->
+        <div class="card">
+          <h3>Responsabilidade técnica para empresas</h3>
+          <p>
+            Atuação como responsável técnico (RT) de empresas de construção, reforma
+            e manutenção predial, garantindo regularidade junto ao CREA e suporte em
+            contratos, obras e vistorias.
+          </p>
+          <div class="chip-row">
+            <span class="chip">RT mensal</span>
+            <span class="chip">Empresas de reforma</span>
+            <span class="chip">Manutenção predial</span>
+          </div>
+        </div>
+
+        <!-- Serviço 4 -->
+        <div class="card">
+          <h3>Laudos e pareceres técnicos</h3>
+          <p>
+            Laudos para patologias em estruturas, beirais, lajes, reservatórios,
+            fissuras, recalques e problemas de infiltração, com avaliação técnica e
+            propostas de solução.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Patologias em concreto</span>
+            <span class="chip">Infiltrações</span>
+            <span class="chip">Beirais e lajes</span>
+          </div>
+        </div>
+
+        <!-- Serviço 5 -->
+        <div class="card">
+          <h3>Impermeabilização e manutenção predial</h3>
+          <p>
+            Orientação técnica e acompanhamento de serviços de impermeabilização de
+            lajes, reservatórios e áreas molhadas, além de manutenção preventiva e
+            corretiva em edifícios.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Lajes e coberturas</span>
+            <span class="chip">Reservatórios</span>
+            <span class="chip">Manutenção preventiva</span>
+          </div>
+        </div>
+
+        <!-- Serviço 6 -->
+        <div class="card">
+          <h3>Acompanhamento e fiscalização de obras</h3>
+          <p>
+            Visitas técnicas periódicas, conferência de serviços executados,
+            verificação de materiais, alinhamento com síndicos, administradoras e
+            empresas contratadas.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Visitas em obra</span>
+            <span class="chip">Diário de obra</span>
+            <span class="chip">Check-list de qualidade</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Para quem atuamos -->
+    <section id="clientes">
+      <h2 class="section-title">Para quem a FAS Engenharia trabalha</h2>
+      <p class="section-subtitle">
+        Atendemos diferentes perfis de clientes que precisam de suporte técnico em engenharia.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Condomínios e síndicos</h3>
+          <p>
+            Apoio técnico para síndicos e administradoras na contratação de obras,
+            elaboração de laudos de fachada, manutenção predial e acompanhamento de
+            serviços para decisões em assembleia.
+          </p>
+          <ul class="list" style="margin-top:0.6rem;">
+            <li>Laudo de fachada e inspeção predial</li>
+            <li>Suporte técnico para assembleias</li>
+            <li>Acompanhamento de obras de fachada e áreas comuns</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Empresas de reforma e manutenção</h3>
+          <p>
+            Parceria com empresas que precisam de engenheiro civil para emissão de
+            ART, responsabilidade técnica, apoio em orçamentos e acompanhamento dos
+            serviços de campo.
+          </p>
+          <ul class="list" style="margin-top:0.6rem;">
+            <li>RT mensal para empresa</li>
+            <li>ART para obras e serviços</li>
+            <li>Laudos e pareceres técnicos para contratos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+      <h2 class="section-title">Fale com a FAS Engenharia</h2>
+      <p class="section-subtitle">
+        Descreva rapidamente sua necessidade e receba retorno direto do engenheiro.
+      </p>
+
+      <div class="contact-section">
+        <div>
+          <form onsubmit="event.preventDefault(); window.open('https://wa.me/5521970430500?text=' + encodeURIComponent('Olá FAS Engenharia, meu nome é ' + document.getElementById('nome').value + '.\nTelefone: ' + document.getElementById('telefone').value + '\n\nDescrição da demanda: ' + document.getElementById('mensagem').value), '_blank');">
+            <div>
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" placeholder="Seu nome" required />
+            </div>
+            <div>
+              <label for="telefone">Telefone / WhatsApp</label>
+              <input type="text" id="telefone" placeholder="(DDD) 00000-0000" />
+            </div>
+            <div>
+              <label for="mensagem">Fale sobre sua necessidade</label>
+              <textarea id="mensagem" placeholder="Ex.: Laudo de fachada com teste de percussão para prédio de 10 andares, ART de reforma, RT para minha empresa etc."></textarea>
+              <div class="mini-note">
+                Ao enviar, abriremos uma conversa com a FAS Engenharia diretamente no WhatsApp com esses dados.
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">
+              🚀 Enviar mensagem pelo WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <aside class="contact-card">
+          <h3>Dados de contato</h3>
+          <p>
+            Atendimento direto com o engenheiro responsável, sem burocracia e com linguagem simples.
+          </p>
+          <ul class="contact-data">
+            <li><span>Empresa:</span> FAS Engenharia</li>
+            <li><span>Responsável técnico:</span> Eng. Civil Fabiano Araújo Silva</li>
+            <li><span>CREA:</span> 2021100263</li>
+            <li><span>WhatsApp:</span> (21) 97043-0500</li>
+          </ul>
+          <p>
+            Precisa de <strong>laudo de fachada</strong>, <strong>ART</strong>,
+            <strong>responsabilidade técnica</strong> ou <strong>acompanhamento de obras</strong>?
+            Vamos conversar e montar a melhor solução para o seu caso.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> FAS Engenharia – Todos os direitos reservados.</div>
+      <div class="footer-links">
+        <a href="https://wa.me/5521970430500" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a class="whatsapp-float"
+     href="https://wa.me/5521970430500?text=Ol%C3%A1%20FAS%20Engenharia,%20gostaria%20de%20falar%20sobre%20um%20servi%C3%A7o%20de%20engenharia."
+     target="_blank" rel="noopener"
+     aria-label="Chamar no WhatsApp">
+    <span>✆</span>
+  </a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
